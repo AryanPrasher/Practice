@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML5 Semantic &amp; Form</title>
+</head>
+<body>
+  <header>
+    <h1>Student Portal</h1>
+    <nav>
+      <a href="#media">Media</a> |
+      <a href="#form">Register</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="media">
+      <h2>Media</h2>
+      <figure>
+        <img src="https://via.placeholder.com/300x150" alt="Campus image" />
+        <figcaption>Campus View</figcaption>
+      </figure>
+      <audio controls src="sample.mp3"></audio>
+      <video controls width="300" src="sample.mp4"></video>
+    </section>
+
+    <section id="form">
+      <h2>Registration Form</h2>
+      <form action="/submit" method="POST">
+        <label for="name">Name:</label>
+        <input id="name" type="text" required minlength="3" /><br /><br />
+
+        <label for="email">Email:</label>
+        <input id="email" type="email" required /><br /><br />
+
+        <label for="phone">Phone:</label>
+        <input id="phone" type="tel" pattern="[0-9]{10}" required /><br /><br />
+
+        <label for="age">Age:</label>
+        <input id="age" type="number" min="18" max="60" required /><br /><br />
+
+        <label for="course">Course:</label>
+        <select id="course" required>
+          <option value="">Select</option>
+          <option value="bca">BCA</option>
+          <option value="mca">MCA</option>
+        </select><br /><br />
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Student Portal</p>
+  </footer>
+</body>
+</html>

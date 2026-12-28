@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Layout</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; padding: 0; }
+
+    /* Flexbox Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #2563eb;
+      color: white;
+    }
+    .navbar a { color: white; margin-left: 15px; text-decoration: none; }
+
+    /* CSS Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 20px;
+    }
+    .card {
+      padding: 20px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* Media Query for Mobile */
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .navbar { flex-direction: column; gap: 10px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <h2>MySite</h2>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Courses</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <div class="card"><h3>HTML5</h3><p>Semantic pages &amp; forms</p></div>
+    <div class="card"><h3>CSS3</h3><p>Flexbox &amp; Grid</p></div>
+    <div class="card"><h3>JS</h3><p>ES6+ &amp; Fetch API</p></div>
+  </main>
+</body>
+</html>
