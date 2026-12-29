@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 3 — Advanced CSS Showcase</title>
+  <style>
+    /* CSS Custom Properties (Variables) */
+    :root {
+      --primary: #6366f1;
+      --accent: #ec4899;
+      --surface: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.45), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.35), transparent 40%),
+        linear-gradient(135deg, #0f172a, #1e1b4b, #0f172a);
+      padding: 40px 20px;
+    }
+
+    .hero { text-align: center; max-width: 720px; margin: 0 auto 40px; animation: slideDown 0.8s ease; }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      background: linear-gradient(90deg, #818cf8, #f472b6, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero p { color: var(--muted); font-size: 1.05rem; }
+
+    /* CSS Grid Layout (2D) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Glassmorphism Card */
+    .card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* Pseudo-element decorative accent bar */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.35);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+
+    /* Flexbox Row */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Gradient Button with transition */
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+    .btn:hover { filter: brightness(1.15); transform: translateX(4px); }
+
+    /* Keyframe Animation Demo */
+    .pulse-wrap { text-align: center; margin-top: 44px; }
+    .pulse-dot {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #38bdf8;
+      margin-right: 10px;
+      vertical-align: middle;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+      70%  { box-shadow: 0 0 0 18px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Advanced CSS Showcase</h1>
+    <p>Custom Variables, Gradients, Glassmorphism, Grid, Flexbox, Pseudo-elements, Transforms, Transitions &amp; Keyframes</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <h3>CSS Grid &amp; Flexbox</h3>
+      <p>Grid handles 2D card layouts while Flexbox aligns tags in a single flowing row.</p>
+      <div class="tags"><span class="tag">grid</span><span class="tag">auto-fit</span><span class="tag">flex-wrap</span></div>
+      <a href="#" class="btn">Learn More &rarr;</a>
+    </article>
+
+    <article class="card">
+      <h3>Glassmorphism</h3>
+      <p>Semi-transparent surface combined with <code>backdrop-filter: blur()</code> and subtle borders.</p>
+      <div class="tags"><span class="tag">rgba()</span><span class="tag">blur()</span><span class="tag">box-shadow</span></div>
+      <a href="#" class="btn">Learn More &rarr;</a>
+    </article>
+
+    <article class="card">
+      <h3>Transforms &amp; Transitions</h3>
+      <p>Hardware-accelerated hover motion using <code>translateY()</code>, <code>scale()</code>, and easing.</p>
+      <div class="tags"><span class="tag">:hover</span><span class="tag">::before</span><span class="tag">@keyframes</span></div>
+      <a href="#" class="btn">Learn More &rarr;</a>
+    </article>
+  </main>
+
+  <div class="pulse-wrap">
+    <span class="pulse-dot"></span>
+    <span>Infinite <code>@keyframes pulse</code> animation active</span>
+  </div>
+</body>
+</html>

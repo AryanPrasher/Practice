@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 7 — Responsive Personal Portfolio</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #0f172a;
+      --surface: #ffffff;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 6px; }
+    header p { color: #bfdbfe; font-size: 1.05rem; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      background: #1e293b;
+      padding: 12px 16px;
+    }
+    nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover { color: #60a5fa; }
+
+    main { max-width: 1040px; margin: 32px auto; padding: 0 20px; }
+    section { margin-bottom: 40px; }
+    h2 {
+      font-size: 1.5rem;
+      color: var(--dark);
+      border-bottom: 3px solid var(--primary);
+      display: inline-block;
+      margin-bottom: 18px;
+      padding-bottom: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.12); }
+    .card h3 { color: var(--primary); margin-bottom: 6px; }
+    .card .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 6px; }
+
+    .skill { margin-bottom: 12px; }
+    .skill progress { width: 100%; height: 14px; accent-color: var(--primary); }
+
+    footer { background: var(--dark); color: #cbd5e1; text-align: center; padding: 20px; margin-top: 40px; font-size: 0.9rem; }
+
+    /* Media Query for Mobile Devices */
+    @media (max-width: 600px) {
+      header { padding: 32px 16px; }
+      nav { flex-direction: column; align-items: center; gap: 10px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Full Name</h1>
+    <p>B.Tech Computer Science Student &bull; Web Developer &bull; LPU</p>
+  </header>
+
+  <nav aria-label="Portfolio Navigation">
+    <a href="#qualifications">Qualifications</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#skills">Skills</a>
+  </nav>
+
+  <main>
+    <section id="qualifications">
+      <h2>Qualifications</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>B.Tech in Computer Science</h3>
+          <p class="meta">Lovely Professional University &bull; 2024 – 2028</p>
+          <p>Current CGPA: <strong>8.5 / 10</strong>. Focused on Web Engineering and DSA.</p>
+        </article>
+        <article class="card">
+          <h3>Senior Secondary (Class XII)</h3>
+          <p class="meta">CBSE Board &bull; 2024</p>
+          <p>PCM Stream &bull; Secured <strong>92%</strong> aggregate.</p>
+        </article>
+        <article class="card">
+          <h3>Secondary (Class X)</h3>
+          <p class="meta">CBSE Board &bull; 2022</p>
+          <p>Secured <strong>94%</strong> aggregate with distinction in Maths.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Responsive Web Design</h3>
+          <p class="meta">freeCodeCamp &bull; 2025</p>
+          <p>HTML5 semantic markup, CSS Grid, Flexbox, and mobile-first layouts.</p>
+        </article>
+        <article class="card">
+          <h3>JavaScript Algorithms &amp; Data Structures</h3>
+          <p class="meta">Coursera &bull; 2026</p>
+          <p>ES6+, DOM manipulation, objects, recursion, and asynchronous JS.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <h2>Achievements</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Smart Campus Hackathon Finalist</h3>
+          <p class="meta">LPU CodeFest &bull; 2026</p>
+          <p>Top 5 finalist out of 120+ participating engineering teams.</p>
+        </article>
+        <article class="card">
+          <h3>500+ Coding Problems Solved</h3>
+          <p class="meta">LeetCode &amp; GeeksforGeeks</p>
+          <p>Consistent practice across arrays, trees, graphs, and dynamic programming.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="card">
+        <div class="skill"><strong>HTML5 &amp; Semantic Markup (95%)</strong><br><progress value="95" max="100"></progress></div>
+        <div class="skill"><strong>CSS3 / Flexbox / Grid (90%)</strong><br><progress value="90" max="100"></progress></div>
+        <div class="skill"><strong>JavaScript (ES6+) (85%)</strong><br><progress value="85" max="100"></progress></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Your Full Name &bull; Responsive Personal Portfolio</p>
+  </footer>
+</body>
+</html>

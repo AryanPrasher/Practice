@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 9 — Circle Hover Colour &amp; Message</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      gap: 24px;
+    }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
+    .wrapper { text-align: center; }
+
+    /* Shared circle geometry: equal width & height + border-radius: 50% */
+    .circle {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      transition: background-color 0.4s ease, transform 0.3s ease;
+    }
+
+    /* Method 1: Pure CSS (:hover + ::after pseudo-element) */
+    .css-circle { background-color: #2563eb; }
+    .css-circle::after { content: "Hover Over Me! (CSS Only)"; }
+    .css-circle:hover {
+      background-color: #16a34a;
+      transform: scale(1.08);
+    }
+    .css-circle:hover::after { content: "Hello! Colour changed via CSS :hover"; }
+
+    /* Method 2: HTML + CSS + JavaScript (mouseenter / mouseleave) */
+    .js-circle { background-color: #7c3aed; }
+    .js-circle:hover { transform: scale(1.08); }
+  </style>
+</head>
+<body>
+  <h1>Practical 9: Circle Hover Effect</h1>
+  <div class="row">
+    <div class="wrapper">
+      <div class="circle css-circle" aria-label="CSS Hover Circle"></div>
+      <p><strong>CSS-Only</strong> (<code>:hover::after</code>)</p>
+    </div>
+
+    <div class="wrapper">
+      <div class="circle js-circle" id="jsCircle">Hover Over Me! (JS Events)</div>
+      <p><strong>JavaScript</strong> (<code>mouseenter</code> / <code>mouseleave</code>)</p>
+    </div>
+  </div>
+
+  <script>
+    const jsCircle = document.getElementById("jsCircle");
+    let count = 0;
+
+    jsCircle.addEventListener("mouseenter", () => {
+      count++;
+      jsCircle.style.backgroundColor = "#dc2626";
+      jsCircle.textContent = "Hovered " + count + (count === 1 ? " time!" : " times!");
+    });
+
+    jsCircle.addEventListener("mouseleave", () => {
+      jsCircle.style.backgroundColor = "#7c3aed";
+      jsCircle.textContent = "Hover Over Me! (JS Events)";
+    });
+  </script>
+</body>
+</html>

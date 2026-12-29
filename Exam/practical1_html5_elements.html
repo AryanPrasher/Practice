@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 1: Comprehensive HTML5 elements, semantic tags, forms, media, and attributes.">
+  <meta name="author" content="LPU Student">
+  <title>Practical 1 — HTML5 Elements</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; line-height: 1.5; background: #f8fafc; color: #1e293b; }
+    header, footer { background: #0f172a; color: #fff; padding: 16px 24px; }
+    nav a { color: #93c5fd; margin-right: 16px; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    main { display: flex; flex-wrap: wrap; gap: 20px; max-width: 1100px; margin: 20px auto; padding: 0 20px; }
+    .content { flex: 3; min-width: 300px; }
+    aside { flex: 1; min-width: 240px; background: #e2e8f0; padding: 16px; border-radius: 8px; height: fit-content; }
+    section, article { background: #fff; padding: 16px; margin-bottom: 16px; border-radius: 8px; border: 1px solid #cbd5e1; }
+    figure { margin: 12px 0; text-align: center; }
+    figcaption { font-size: 0.9rem; color: #475569; margin-top: 6px; }
+    form label { display: block; margin-top: 10px; font-weight: bold; }
+    form input, form select, form textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #94a3b8; border-radius: 4px; }
+    button { margin-top: 12px; padding: 10px 18px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    mark { background: #fde047; padding: 0 4px; }
+    kbd { background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 4px; padding: 1px 5px; font-family: monospace; }
+    canvas { border: 1px solid #94a3b8; border-radius: 6px; display: block; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HTML5 Elements Showcase</h1>
+    <nav aria-label="Primary Navigation">
+      <a href="#semantic">Semantic Text</a>
+      <a href="#forms">HTML5 Forms</a>
+      <a href="#media">Media &amp; Graphics</a>
+      <a href="#interactive">Interactive</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="content">
+      <section id="semantic">
+        <h2>Semantic &amp; Text-Level HTML5 Tags</h2>
+        <article>
+          <header>
+            <h3>Why Semantic HTML5 Matters</h3>
+            <p>Published on <time datetime="2026-12-29">December 29, 2026</time></p>
+          </header>
+          <p>
+            Semantic elements like <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;nav&gt;</code>
+            give <mark>clear meaning</mark> to browsers, search engines, and screen readers.
+          </p>
+          <p>
+            Shortcut: press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.
+            Abbreviation: <abbr title="HyperText Markup Language">HTML5</abbr>.
+            Subscript/Superscript: H<sub>2</sub>O and x<sup>2</sup>.
+          </p>
+          <blockquote cite="https://developer.mozilla.org/">
+            "The best HTML is semantic, accessible, and clean."
+          </blockquote>
+          <p>
+            Task Progress: <progress value="75" max="100">75%</progress> |
+            CPU Usage: <meter value="0.65" min="0" max="1" optimum="0.3" high="0.8">65%</meter>
+          </p>
+        </article>
+      </section>
+
+      <section id="forms">
+        <h2>HTML5 Form Input Types &amp; Attributes</h2>
+        <form action="#" method="post" autocomplete="on" id="demoForm">
+          <label for="fullName">Full Name (required, minlength, placeholder):</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your name" minlength="3" maxlength="40" required>
+
+          <label for="email">Email (type="email"):</label>
+          <input type="email" id="email" name="email" placeholder="student@lpu.in" required>
+
+          <label for="age">Age (type="number", min, max, step):</label>
+          <input type="number" id="age" name="age" min="16" max="100" step="1" value="20">
+
+          <label for="dob">Date of Birth (type="date"):</label>
+          <input type="date" id="dob" name="dob">
+
+          <label for="favColor">Favourite Colour (type="color"):</label>
+          <input type="color" id="favColor" name="favColor" value="#2563eb">
+
+          <label for="skill">Confidence Level (type="range"):</label>
+          <input type="range" id="skill" name="skill" min="0" max="10" value="7">
+
+          <label for="course">Choose Course (datalist autocomplete):</label>
+          <input list="courses" id="course" name="course" placeholder="Start typing...">
+          <datalist id="courses">
+            <option value="B.Tech CSE">
+            <option value="B.Tech ECE">
+            <option value="BCA">
+            <option value="MCA">
+          </datalist>
+
+          <label for="track">Select Track (select + optgroup):</label>
+          <select id="track" name="track">
+            <optgroup label="Web Development">
+              <option value="frontend">Frontend (HTML/CSS/JS)</option>
+              <option value="backend">Backend (Node/Python)</option>
+            </optgroup>
+            <optgroup label="Data">
+              <option value="ds">Data Science</option>
+            </optgroup>
+          </select>
+
+          <label for="bio">Short Bio (textarea):</label>
+          <textarea id="bio" name="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+
+          <button type="submit">Submit Form</button>
+          <button type="reset" style="background:#64748b;">Reset</button>
+        </form>
+      </section>
+
+      <section id="media">
+        <h2>Graphics &amp; Media Elements</h2>
+        <figure>
+          <svg width="260" height="70" role="img" aria-label="SVG Vector Shape">
+            <rect x="0" y="0" width="260" height="70" rx="10" fill="#dbeafe" />
+            <circle cx="40" cy="35" r="22" fill="#2563eb" />
+            <text x="80" y="42" font-size="18" font-family="Arial" fill="#1e3a8a">Vector SVG Graphic</text>
+          </svg>
+          <figcaption>Figure 1: Inline SVG (vector — stays sharp at any zoom level).</figcaption>
+        </figure>
+
+        <p><strong>HTML5 Canvas (pixel-based drawn via JavaScript):</strong></p>
+        <canvas id="myCanvas" width="260" height="70">Your browser does not support canvas.</canvas>
+
+        <p style="margin-top:12px;"><strong>Audio / Video tags (provide your own .mp3 / .mp4 file):</strong></p>
+        <audio controls preload="metadata">
+          <source src="sample.mp3" type="audio/mpeg">
+          Audio file not found (demo placeholder).
+        </audio>
+      </section>
+
+      <section id="interactive">
+        <h2>Interactive Native HTML5 Elements</h2>
+        <details open>
+          <summary><strong>Click to toggle &lt;details&gt; / &lt;summary&gt;</strong></summary>
+          <p>Native accordion without a single line of JavaScript!</p>
+        </details>
+
+        <button type="button" id="openDialog">Open Native &lt;dialog&gt;</button>
+        <dialog id="infoDialog">
+          <h3>HTML5 Dialog</h3>
+          <p>Built-in modal dialog controlled with <code>showModal()</code> and <code>close()</code>.</p>
+          <button type="button" id="closeDialog">Close</button>
+        </dialog>
+      </section>
+    </div>
+
+    <aside>
+      <h3>Sidebar (&lt;aside&gt;)</h3>
+      <p>Contains related links or quick notes outside the main flow.</p>
+      <ul>
+        <li><code>&lt;!DOCTYPE html&gt;</code></li>
+        <li>Semantic layout tags</li>
+        <li>Form validation attributes</li>
+        <li><code>&lt;svg&gt;</code> vs <code>&lt;canvas&gt;</code></li>
+        <li><code>&lt;details&gt;</code> &amp; <code>&lt;dialog&gt;</code></li>
+      </ul>
+      <address>
+        Contact:<br>
+        <a href="mailto:student@lpu.in">student@lpu.in</a><br>
+        LPU, Phagwara, Punjab
+      </address>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Practical 1 &mdash; Built strictly with HTML5 standards.</p>
+  </footer>
+
+  <script>
+    // Draw on Canvas
+    const ctx = document.getElementById("myCanvas").getContext("2d");
+    ctx.fillStyle = "#dcfce7";
+    ctx.fillRect(0, 0, 260, 70);
+    ctx.fillStyle = "#16a34a";
+    ctx.fillRect(18, 16, 40, 38);
+    ctx.fillStyle = "#14532d";
+    ctx.font = "16px Arial";
+    ctx.fillText("Raster Canvas Graphic", 74, 41);
+
+    // Native dialog
+    const dialog = document.getElementById("infoDialog");
+    document.getElementById("openDialog").addEventListener("click", () => dialog.showModal());
+    document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+
+    // Prevent page reload on demo form submit
+    document.getElementById("demoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Form validated & submitted! (Name: " + document.getElementById("fullName").value + ")");
+    });
+  </script>
+</body>
+</html>

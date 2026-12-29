@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 2 — CSS Box Model &amp; Positioning</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #1e293b; }
+    h2 { border-bottom: 2px solid #2563eb; padding-bottom: 6px; margin-top: 28px; }
+
+    /* 1. Box-Sizing Comparison */
+    .compare { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+    .box-content {
+      box-sizing: content-box; /* Default: total width = 220 + 40 + 16 = 276px */
+      width: 220px;
+      padding: 20px;
+      border: 8px solid #dc2626;
+      margin: 10px;
+      background: #fee2e2;
+    }
+    .box-border {
+      box-sizing: border-box; /* Recommended: total width stays EXACTLY 220px */
+      width: 220px;
+      padding: 20px;
+      border: 8px solid #16a34a;
+      margin: 10px;
+      background: #dcfce7;
+    }
+
+    /* 2. Margin Collapse Demo */
+    .collapse-demo { background: #e2e8f0; padding: 4px 12px; border-radius: 6px; max-width: 500px; }
+    .collapse-a { background: #bae6fd; margin-bottom: 30px; padding: 10px; }
+    .collapse-b { background: #fde68a; margin-top: 20px; padding: 10px; }
+
+    /* 3. Positioning Playground */
+    .stage {
+      position: relative; /* Reference container for absolute child */
+      height: 280px;
+      border: 2px dashed #64748b;
+      background: #fff;
+      padding: 16px;
+      overflow: auto;
+    }
+    .pos-box {
+      width: 170px;
+      padding: 10px;
+      border: 2px solid #1e293b;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .static-box { position: static; background: #e2e8f0; margin-bottom: 8px; }
+    .relative-box { position: relative; top: 10px; left: 30px; background: #dbeafe; z-index: 2; }
+    .absolute-box { position: absolute; top: 16px; right: 16px; background: #fecaca; z-index: 3; }
+    .overlap-box { position: absolute; top: 55px; right: 65px; background: #ddd6fe; z-index: 1; }
+    .sticky-box { position: sticky; top: 0; background: #fef08a; padding: 6px 10px; margin-bottom: 10px; border: 1px solid #ca8a04; }
+    .fixed-badge {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+    }
+
+    /* 4. Display Modes */
+    .inline-demo span {
+      display: inline; /* Ignores width/height and top/bottom margin */
+      background: #fecdd3;
+      padding: 4px;
+      margin: 0 4px;
+    }
+    .inline-block-demo span {
+      display: inline-block; /* Same line + respects width/height/margin */
+      width: 110px;
+      height: 44px;
+      line-height: 44px;
+      text-align: center;
+      background: #bfdbfe;
+      margin: 6px;
+      border: 1px solid #2563eb;
+    }
+    .block-demo div {
+      display: block; /* Full width, new line */
+      background: #bbf7d0;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #16a34a;
+    }
+
+    /* 5. Overflow Demo */
+    .overflow-box {
+      width: 260px;
+      height: 90px;
+      border: 2px solid #475569;
+      padding: 8px;
+      overflow: auto;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Practical 2: CSS Box Model &amp; Positioning</h1>
+
+  <h2>1. <code>content-box</code> vs <code>border-box</code></h2>
+  <div class="compare">
+    <div class="box-content">
+      <strong>content-box (default)</strong><br>
+      CSS width: 220px<br>
+      Padding: 20px | Border: 8px<br>
+      Rendered: <strong>276px</strong>
+    </div>
+    <div class="box-border">
+      <strong>border-box (recommended)</strong><br>
+      CSS width: 220px<br>
+      Padding: 20px | Border: 8px<br>
+      Rendered: <strong>220px</strong>
+    </div>
+  </div>
+
+  <h2>2. Vertical Margin Collapse</h2>
+  <div class="collapse-demo">
+    <div class="collapse-a">Bottom margin: <strong>30px</strong></div>
+    <div class="collapse-b">Top margin: <strong>20px</strong> — actual gap is <strong>30px</strong> (NOT 50px)!</div>
+  </div>
+
+  <h2>3. CSS <code>position</code> &amp; <code>z-index</code></h2>
+  <div class="stage">
+    <div class="sticky-box">position: sticky (sticks to top while scrolling this box)</div>
+    <div class="pos-box static-box">position: static<br>(normal document flow)</div>
+    <div class="pos-box relative-box">position: relative<br>(top:10px, left:30px)</div>
+    <div class="pos-box absolute-box">position: absolute<br>(z-index: 3 — on top)</div>
+    <div class="pos-box overlap-box">position: absolute<br>(z-index: 1 — behind)</div>
+    <p style="margin-top:160px; color:#64748b;">Extra content to test sticky scrolling inside the container.</p>
+  </div>
+
+  <h2>4. Display Modes: <code>inline</code>, <code>inline-block</code>, <code>block</code></h2>
+  <p class="inline-demo"><strong>inline:</strong> <span>Item 1</span><span>Item 2</span><span>Item 3</span></p>
+  <p class="inline-block-demo"><strong>inline-block:</strong> <span>Box 1</span><span>Box 2</span><span>Box 3</span></p>
+  <div class="block-demo"><strong>block:</strong><div>Full width Row 1</div><div>Full width Row 2</div></div>
+
+  <h2>5. Overflow Handling (<code>overflow: auto</code>)</h2>
+  <div class="overflow-box">
+    When content exceeds the fixed width or height of a box, <code>overflow</code> controls whether it is
+    <code>visible</code>, <code>hidden</code>, <code>scroll</code>, or <code>auto</code> (shows scrollbars only when needed).
+    Keep scrolling to read this extra sentence!
+  </div>
+
+  <div class="fixed-badge">position: fixed (always visible)</div>
+</body>
+</html>

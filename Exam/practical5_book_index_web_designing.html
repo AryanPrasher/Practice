@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Designing — Book Index Page</title>
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      max-width: 780px;
+      margin: 30px auto;
+      padding: 32px;
+      background: #fffdf5;
+      color: #1f2937;
+      border: 3px double #1f2937;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    h1 { text-align: center; font-size: 2.3rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; }
+    .meta { text-align: center; font-style: italic; color: #4b5563; margin-bottom: 18px; }
+    h2 { border-bottom: 1px solid #9ca3af; padding-bottom: 4px; margin-top: 24px; }
+    ol, ul { line-height: 1.8; }
+    .page { float: right; color: #6b7280; font-family: Arial, sans-serif; font-size: 0.9rem; }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl dt { font-weight: bold; margin-top: 8px; }
+    dl dd { margin-left: 20px; color: #374151; }
+    .jump-section { background: #f3f4f6; padding: 12px 16px; border-left: 4px solid #1d4ed8; margin-top: 12px; }
+    footer { text-align: center; font-size: 0.9rem; color: #6b7280; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Web Designing</h1>
+    <p class="meta">Complete Table of Contents &amp; Index &bull; Edition 2026–27</p>
+  </header>
+
+  <hr>
+
+  <nav aria-label="Book Contents">
+    <h2>Table of Contents</h2>
+    <ol type="I">
+      <li>
+        <a href="#unit1"><strong>Foundations of HTML5</strong></a> <span class="page">1</span>
+        <ol type="1">
+          <li>Anatomy of an HTML Document <span class="page">2</span></li>
+          <li>Headings, Paragraphs &amp; Formatting Tags <span class="page">7</span></li>
+          <li>Lists, Links &amp; <mark>Semantic Elements</mark> <span class="page">14</span></li>
+          <li>Tables &amp; Form Validation <span class="page">22</span></li>
+        </ol>
+      </li>
+
+      <li>
+        <a href="#unit2"><strong>Styling with CSS3</strong></a> <span class="page">31</span>
+        <ul type="square">
+          <li>Selectors, Combinators &amp; Specificity <span class="page">32</span></li>
+          <li>The CSS Box Model &amp; Positioning <span class="page">40</span></li>
+          <li>Flexbox, Grid &amp; Media Queries <span class="page">51</span></li>
+          <li>Transitions, Transforms &amp; Sprites <span class="page">63</span></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="#unit3"><strong>Client-Side Scripting (JavaScript)</strong></a> <span class="page">74</span>
+        <ol type="a" start="1">
+          <li>Variables (<code>var</code>, <code>let</code>, <code>const</code>) &amp; Data Types <span class="page">75</span></li>
+          <li>Functions, Objects &amp; Arrays <span class="page">86</span></li>
+          <li>DOM Manipulation &amp; Event Handling <span class="page">98</span></li>
+          <li>Debugging &amp; Best Practices <span class="page">110</span></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+
+  <hr>
+
+  <h2>Appendix: Key Terms Glossary (<code>&lt;dl&gt;</code>)</h2>
+  <dl>
+    <dt><abbr title="HyperText Markup Language">HTML</abbr></dt>
+    <dd>Defines the structure and meaning of web page content.</dd>
+    <dt><abbr title="Cascading Style Sheets">CSS</abbr></dt>
+    <dd>Controls visual presentation, layout, colours, and responsiveness.</dd>
+    <dt><abbr title="Document Object Model">DOM</abbr></dt>
+    <dd>Tree representation of an HTML document manipulated via JavaScript.</dd>
+  </dl>
+
+  <hr>
+
+  <h2>Quick Chapter Summaries (Internal Link Targets)</h2>
+  <div id="unit1" class="jump-section"><strong>Unit I &mdash; HTML5:</strong> Starts on page 1. Covers structure, forms, tables, and semantic accessibility.</div>
+  <div id="unit2" class="jump-section"><strong>Unit II &mdash; CSS3:</strong> Starts on page 31. Covers Box Model, layouts, responsive design, and animations.</div>
+  <div id="unit3" class="jump-section"><strong>Unit III &mdash; JavaScript:</strong> Starts on page 74. Covers scripting fundamentals, objects, and DOM events.</div>
+
+  <footer>
+    <p>&copy; 2026 <em>Web Designing</em> &mdash; Published for ATP Practical Exam (LPU)</p>
+  </footer>
+</body>
+</html>

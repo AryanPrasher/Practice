@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 8 — Scientific Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+    .calculator {
+      width: 340px;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+    .title { color: #cbd5e1; font-size: 0.85rem; margin-bottom: 8px; text-align: center; letter-spacing: 1px; }
+    #display {
+      width: 100%;
+      height: 60px;
+      font-size: 1.6rem;
+      text-align: right;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    button {
+      padding: 14px 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #fff;
+      background: #334155;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    button:hover { filter: brightness(1.18); }
+    button:active { transform: scale(0.95); }
+    .op { background: #2563eb; }
+    .sci { background: #7c3aed; }
+    .clr { background: #dc2626; }
+    .eq { background: #16a34a; grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <div class="calculator" role="application" aria-label="Scientific Calculator">
+    <div class="title">SCIENTIFIC CALCULATOR (DEG)</div>
+    <input type="text" id="display" readonly placeholder="0" aria-label="Calculator Display">
+
+    <div class="keys" id="keys">
+      <button class="clr" data-action="clear">C</button>
+      <button class="clr" data-action="back">⌫</button>
+      <button class="sci" data-fn="inv">1/x</button>
+      <button class="op" data-val="/">÷</button>
+
+      <button class="sci" data-fn="sin">sin</button>
+      <button class="sci" data-fn="cos">cos</button>
+      <button class="sci" data-fn="tan">tan</button>
+      <button class="op" data-val="*">×</button>
+
+      <button class="sci" data-fn="sqrt">√x</button>
+      <button class="sci" data-fn="sq">x²</button>
+      <button class="sci" data-fn="log">log</button>
+      <button class="op" data-val="-">−</button>
+
+      <button class="sci" data-fn="ln">ln</button>
+      <button class="sci" data-fn="fact">n!</button>
+      <button class="sci" data-val="3.14159265">π</button>
+      <button class="op" data-val="+">+</button>
+
+      <button data-val="7">7</button>
+      <button data-val="8">8</button>
+      <button data-val="9">9</button>
+      <button class="op" data-val="**">x^y</button>
+
+      <button data-val="4">4</button>
+      <button data-val="5">5</button>
+      <button data-val="6">6</button>
+      <button data-val=".">.</button>
+
+      <button data-val="1">1</button>
+      <button data-val="2">2</button>
+      <button data-val="3">3</button>
+      <button data-val="0">0</button>
+
+      <button data-val="(">(</button>
+      <button data-val=")">)</button>
+      <button class="eq" data-action="eval">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const keys = document.getElementById("keys");
+
+    function factorial(n) {
+      if (n < 0 || !Number.isInteger(n)) return NaN;
+      let result = 1;
+      for (let i = 2; i <= n; i++) result *= i;
+      return result;
+    }
+
+    function evaluateExpression() {
+      if (!display.value.trim()) return;
+      try {
+        // Allow only safe arithmetic characters before evaluating
+        if (!/^[0-9+\-*/().\s]+$/.test(display.value)) {
+          display.value = "Error";
+          return;
+        }
+        const ans = Function("return (" + display.value + ")")();
+        display.value = Number.isFinite(ans) ? Number(ans.toFixed(8)) : "Error";
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    // Event Delegation: ONE listener handles ALL buttons via event bubbling
+    keys.addEventListener("click", (event) => {
+      if (event.target.tagName !== "BUTTON") return;
+      const btn = event.target;
+
+      if (btn.dataset.val !== undefined) {
+        if (display.value === "Error") display.value = "";
+        display.value += btn.dataset.val;
+      } else if (btn.dataset.action === "clear") {
+        display.value = "";
+      } else if (btn.dataset.action === "back") {
+        display.value = display.value.slice(0, -1);
+      } else if (btn.dataset.action === "eval") {
+        evaluateExpression();
+      } else if (btn.dataset.fn) {
+        const x = parseFloat(display.value);
+        if (Number.isNaN(x)) { display.value = "Error"; return; }
+        const rad = x * (Math.PI / 180); // Degrees → Radians for JS Math trig
+        const fns = {
+          sin:  Math.sin(rad),
+          cos:  Math.cos(rad),
+          tan:  Math.tan(rad),
+          sqrt: Math.sqrt(x),
+          sq:   Math.pow(x, 2),
+          log:  Math.log10(x),
+          ln:   Math.log(x),
+          inv:  1 / x,
+          fact: factorial(x)
+        };
+        const out = fns[btn.dataset.fn];
+        display.value = Number.isFinite(out) ? Number(out.toFixed(8)) : "Error";
+      }
+    });
+
+    // Bonus: Keyboard support
+    document.addEventListener("keydown", (event) => {
+      if (/^[0-9+\-*/().]$/.test(event.key)) {
+        if (display.value === "Error") display.value = "";
+        display.value += event.key;
+      } else if (event.key === "Enter") {
+        evaluateExpression();
+      } else if (event.key === "Backspace") {
+        display.value = display.value.slice(0, -1);
+      } else if (event.key === "Escape") {
+        display.value = "";
+      }
+    });
+  </script>
+</body>
+</html>
